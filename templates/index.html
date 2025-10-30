@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>通貨換算アプリ</title>
+    <style>
+        /* 簡単なデザイン */
+        body { font-family: sans-serif; max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #ccc; border-radius: 8px; }
+        h1 { text-align: center; }
+        form { display: flex; flex-direction: column; gap: 15px; }
+        input, select, button { padding: 10px; font-size: 16px; }
+        .result { margin-top: 20px; padding: 15px; background-color: #eef; border-radius: 5px; font-weight: bold; text-align: center; }
+    </style>
+</head>
+<body>
+    <h1>通貨換算アプリ</h1>
+
+    <!-- action="/convert"で、app.pyのconvert関数にデータを送る -->
+    <form action="/convert" method="post">
+        
+        <label for="amount">金額:</label>
+        <input type="number" id="amount" name="amount" placeholder="換算したい金額" required>
+        
+        <label for="from_currency">換算元:</label>
+        <select id="from_currency" name="from_currency">
+            <option value="JPY">日本円 (JPY)</option>
+            <option value="KRW">韓国ウォン (KRW)</option>
+            <option value="SGD">シンガポールドル (SGD)</option>
+        </select>
+        
+        <label for="to_currency">換算先:</label>
+        <select id="to_currency" name="to_currency">
+            <option value="KRW">韓国ウォン (KRW)</option>
+            <option value="SGD">シンガポールドル (SGD)</option>
+            <option value="JPY">日本円 (JPY)</option>
+        </select>
+        
+        <button type="submit">換算する</button>
+
+    </form>
+
+    <!-- ここにPythonから渡された結果が表示される -->
+    {% if result %}
+        <div class="result">
+            {{ result }}
+        </div>
+    {% endif %}
+
+</body>
+</html>
